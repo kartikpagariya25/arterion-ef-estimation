@@ -14,7 +14,7 @@ def evaluate(tag: str = None, period: int = 1, windows: int = 1):
 
     model = EFRegressor().to(device)
     model_path = os.path.join(ARTIFACTS_DIR, f"{tag or 'ef'}_model.pt")
-    model.load_state_dict(torch.load(model_path, map_location=device))
+    model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
 
     test_set = EFDataset("test", period)

@@ -36,7 +36,7 @@ def train(epochs: int = 50, batch_size: int = 4, patience: int = 7, lr: float = 
 
     model = EFRegressor().to(device)
     if init_from:
-        model.load_state_dict(torch.load(init_from, map_location=device))
+        model.load_state_dict(torch.load(init_from, map_location=device, weights_only=True))
         print(f"initialised from {init_from}", flush=True)
     criterion = nn.MSELoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)

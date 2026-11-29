@@ -11,7 +11,7 @@ def export():
     onnx_path = os.path.join(ARTIFACTS_DIR, "ef_model.onnx")
 
     model = EFRegressor()
-    model.load_state_dict(torch.load(model_path, map_location="cpu"))
+    model.load_state_dict(torch.load(model_path, map_location="cpu", weights_only=True))
     model.eval()
 
     dummy = torch.randn(1, 3, CLIP_LENGTH, FRAME_SIZE, FRAME_SIZE)
