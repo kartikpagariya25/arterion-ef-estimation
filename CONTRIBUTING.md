@@ -6,7 +6,7 @@ Thanks for looking at Arterion EF Console. This is a research prototype, so smal
 ```bash
 cd backend
 pip install -r requirements-dev.txt     # Python 3.11
-pytest tests -q                         # 53 tests, no weights needed
+pytest tests -q                         # 135 tests, no weights needed
 ```
 Before you push, `make lint` runs ruff and a syntax check of the frontend scripts, the same as CI.
 
