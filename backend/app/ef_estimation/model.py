@@ -4,7 +4,7 @@ import tempfile
 import cv2
 import numpy as np
 
-from ..common import InvalidInput, fetch_bytes
+from ..common import InvalidInput, check_frame_count, check_frame_size, fetch_bytes
 
 WEIGHTS_DIR = os.path.join(os.path.dirname(__file__), "weights")
 MODEL_PATH = os.path.join(WEIGHTS_DIR, "ef_model.onnx")
@@ -50,10 +50,12 @@ def _read_video(video_bytes: bytes) -> np.ndarray:
     cap = cv2.VideoCapture(path)
     frames = []
     try:
+        check_frame_size(int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)))
         while True:
             ok, frame = cap.read()
             if not ok:
                 break
+            check_frame_count(len(frames) + 1)
             frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             if frame.shape[:2] != (FRAME_SIZE, FRAME_SIZE):
                 frame = cv2.resize(frame, (FRAME_SIZE, FRAME_SIZE), interpolation=cv2.INTER_AREA)

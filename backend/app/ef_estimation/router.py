@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from ..accounts.deps import optional_user
 from ..accounts.history import record_analysis
@@ -9,7 +9,7 @@ router = APIRouter(prefix="/ef-estimation", tags=["ef-estimation"])
 
 
 class PredictRequest(BaseModel):
-    file_url: str
+    file_url: str = Field(max_length=2048)
 
 
 @router.post("/predict")
